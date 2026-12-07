@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Signal Press</string>
+    <string name="title_activity_main">Signal Press</string>
+    <string name="package_name">com.signalpress.qrstudio</string>
+    <string name="custom_url_scheme">com.signalpress.qrstudio</string>
+</resources>
