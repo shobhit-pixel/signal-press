@@ -1,3 +1,4 @@
+import { appPath, basePath } from './paths.js';
 import './style.css';
 import { art } from './art.js';
 import { defaults, encode, renderQR, verify } from './qr.js';
@@ -50,7 +51,7 @@ function render() {
  dispose = () => {};
  renderedPath = location.pathname;
  window.scrollTo({top:0,behavior:'instant'});
- const path = location.pathname.replace(/\/+$/, '') || '/';
+ const path = ('/' + location.pathname.slice(basePath.length)).replace(/\/+$/, '') || '/';
  document.body.dataset.page = path === '/' ? 'gallery' : path.slice(1);
  if (path === '/') gallery();
  else if (path === '/studio') {
@@ -62,6 +63,7 @@ function render() {
    document.title = 'Page not found — Signal Press';
    app.innerHTML = nav('') + '<main class="credits"><h1>Page not found</h1><a class="primary" href="/" data-route>Back to gallery</a></main>';
  }
+ for (const link of app.querySelectorAll('a[data-route]')) link.href = appPath(link.getAttribute('href'));
  app.insertAdjacentHTML('beforeend', `<dialog id="install-dialog" class="small-dialog">
  <form method="dialog"><button class="dialog-close" aria-label="Close installation help">×</button></form>
  <h2>Install Signal Press</h2><p>On iPhone, open this page in Safari, tap Share, then choose <strong>Add to Home Screen</strong>.</p>
@@ -278,5 +280,5 @@ function gallery() {
 
 render();
 if ('serviceWorker' in navigator && import.meta.env.PROD && !window.Capacitor?.isNativePlatform()) {
- navigator.serviceWorker.register('/sw.js').catch(console.warn);
+ navigator.serviceWorker.register(appPath('sw.js')).catch(console.warn);
 }

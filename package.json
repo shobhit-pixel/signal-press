@@ -7,7 +7,8 @@
     "dev": "vite --host 0.0.0.0",
     "build": "vite build && node scripts/build-offline.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "native:sync": "npm run build && cap sync"
+    "native:sync": "npm run build && cap sync",
+    "build:pages": "vite build --base /signal-press/ && node scripts/build-offline.mjs /signal-press/"
   },
   "keywords": [],
   "author": "",

@@ -1,3 +1,4 @@
+import { appPath } from './paths.js';
 import { designPanel, styles } from './design.js';
 import { defaults, encode, cropBounds, printGeometry, outputPixels, outputSize, renderArtwork, renderQR, verify } from './qr.js';
 
@@ -365,7 +366,7 @@ export function mountStudio(root) {
    if (button.id === 'replace') upload.click();
    if (button === repair) improveScan();
    if (button.id === 'sample') {
-     fetch('/art/04.webp').then(response => {
+     fetch(appPath('art/04.webp')).then(response => {
        if (!response.ok) throw new Error('Sample image could not load.');
        return response.blob();
      }).then(blob => loadImage(new File([blob], 'Color junction.webp', { type: 'image/webp' })))

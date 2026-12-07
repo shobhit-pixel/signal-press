@@ -1,3 +1,5 @@
+import { appPath } from './paths.js';
+
 const titles = [
  'Contour study','Tide at dusk','Pressed fronds','Color junction','Fault lines','Saffron coast',
  'Glasshouse','Tile rhythm','Copper currents','Silent inlet','Wild stems','Stacked forms',
@@ -13,6 +15,6 @@ const destinations = [
  'https://www.esa.int/','https://www.rmg.co.uk/','https://www.missouribotanicalgarden.org/','https://www.getty.edu/',
 ];
 export const art = titles.map((title, index) => ({
-  title, url: destinations[index], image: `/art/${String(index + 1).padStart(2, '0')}.webp`,
+  title, url: destinations[index], image: appPath(`art/${String(index + 1).padStart(2, '0')}.webp`),
   type: ['Contour print', 'Landscape print', 'Botanical print', 'Geometric print'][index % 4],
 }));
